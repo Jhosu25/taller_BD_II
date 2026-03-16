@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Vehículos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-7xl mx-auto py-10 px-4">
+
+    <!-- ENCABEZADO -->
+    <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-2">🚗 Registro de Vehículos</h1>
+
+
+    <!-- FORMULARIO -->
+    <div class="bg-white p-8 rounded-xl shadow-lg mb-10">
+        <h2 class="text-xl font-bold text-gray-700 mb-5 flex items-center gap-2 flex-wrap">
+            ✏️ Formulario de Vehículo
+        </h2>
+
+        <form th:action="@{/vehiculos/guardar}" th:object="${vehiculo}" method="post"
+              class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Placa *</label>
+                <input type="text" th:field="*{placa}" placeholder="Ej: ABC-1234"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Marca</label>
+                <input type="text" th:field="*{marca}" placeholder="Ej: Toyota"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Tipo</label>
+                <select th:field="*{tipo}" class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    <option value="">Seleccionar tipo...</option>
+                    <option value="Auto">Auto</option>
+                    <option value="Moto">Moto</option>
+                    <option value="Camioneta">Camioneta</option>
+                    <option value="Camion">Camión</option>
+                    <option value="Bus">Bus</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Modelo</label>
+                <input type="text" th:field="*{modelo}" placeholder="Ej: Corolla"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Año</label>
+                <input type="number" th:field="*{anio}" placeholder="Ej: 2022"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Color</label>
+                <input type="text" th:field="*{color}" placeholder="Ej: Blanco"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Propietario</label>
+                <input type="text" th:field="*{propietario}" placeholder="Nombre completo"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Teléfono</label>
+                <input type="text" th:field="*{telefono}" placeholder="Ej: 0991234567"
+                       class="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"/>
+            </div>
+
+            <div class="col-span-1 md:col-span-2">
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold p-4 rounded-lg shadow hover:from-blue-600 hover:to-indigo-700 transition-all text-lg">
+                    💾 Guardar Vehículo
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLA DE VEHÍCULOS -->
+    <div class="bg-white rounded-xl shadow-lg mb-10 overflow-hidden">
+        <div class="px-6 py-4 border-b flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-xl font-bold text-gray-700">📋 Vehículos Registrados</h2>
+
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full">
+                <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <tr>
+                    <th class="p-3 text-left text-sm">Placa</th>
+                    <th class="p-3 text-left text-sm">Marca</th>
+                    <th class="p-3 text-left text-sm">Tipo</th>
+                    <th class="p-3 text-left text-sm">Modelo</th>
+                    <th class="p-3 text-left text-sm">Año</th>
+                    <th class="p-3 text-left text-sm">Color</th>
+                    <th class="p-3 text-left text-sm">Propietario</th>
+                    <th class="p-3 text-left text-sm">Teléfono</th>
+                    <th class="p-3 text-left text-sm">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v, iStat : ${vehiculos}"
+                    th:classappend="${iStat.odd} ? 'bg-gray-50' : 'bg-white'"
+                    class="hover:bg-blue-50 transition-colors">
+                    <td class="p-3 font-mono font-semibold text-blue-700 text-sm" th:text="${v.placa}"></td>
+                    <td class="p-3 text-sm" th:text="${v.marca}"></td>
+                    <td class="p-3 text-sm">
+                        <span th:text="${v.tipo}"
+                              class="px-2 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700"></span>
+                    </td>
+                    <td class="p-3 text-sm" th:text="${v.modelo}"></td>
+                    <td class="p-3 text-sm" th:text="${v.anio}"></td>
+                    <td class="p-3 text-sm" th:text="${v.color}"></td>
+                    <td class="p-3 text-sm" th:text="${v.propietario}"></td>
+                    <td class="p-3 text-sm" th:text="${v.telefono}"></td>
+                    <td class="p-3 space-x-1 whitespace-nowrap">
+                        <a th:href="@{/vehiculos/editar/{id}(id=${v.id})}"
+                           class="inline-block px-3 py-1 bg-amber-400 text-white text-xs rounded-lg shadow hover:bg-amber-500 transition-colors">
+                            ✏️ Editar
+                        </a>
+                        <a th:href="@{/vehiculos/eliminar/{id}(id=${v.id})}"
+                           onclick="return confirm('¿Eliminar? El trigger guardará el registro en auditoría antes de borrarlo.')"
+                           class="inline-block px-3 py-1 bg-red-500 text-white text-xs rounded-lg shadow hover:bg-red-600 transition-colors">
+                            🗑️ Eliminar
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(vehiculos)}">
+                    <td colspan="9" class="p-6 text-center text-gray-400">No hay vehículos registrados.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PANEL DE TRIGGERS — LOG DE AUDITORÍA EN TIEMPO REAL -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+
+        <div class="px-6 py-4 bg-gradient-to-r from-slate-700 to-slate-900 text-white">
+            <div class="flex items-start justify-between flex-wrap gap-2">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        Cambios realizados en la base
+                    </h2>
+                </div>
+                <span class="text-sm text-slate-400 mt-1">Últimas 20 operaciones</span>
+            </div>
+        </div>
+
+        <div class="px-6 py-3 bg-slate-50 border-b flex flex-wrap gap-4 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+                <strong>INSERT</strong> activa: trg_normalizar_placa + trg_auditoria_insert
+            </span>
+            <span class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                <strong>UPDATE</strong> activa: trg_auditoria_update + trg_cambio_propietario
+            </span>
+            <span class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+                <strong>DELETE</strong> activa: trg_auditoria_delete → guarda JSON en log_eliminaciones
+            </span>
+        </div>
+
+        <!-- Tabla de auditoría -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wide">
+                <tr>
+                    <th class="p-3 text-left">ID</th>
+                    <th class="p-3 text-left">Acción / Trigger</th>
+                    <th class="p-3 text-left">Vehículo ID</th>
+                    <th class="p-3 text-left">Placa Anterior</th>
+                    <th class="p-3 text-left">Placa Nueva</th>
+                    <th class="p-3 text-left">Usuario DB</th>
+                    <th class="p-3 text-left">Fecha y Hora</th>
+                    <th class="p-3 text-left">Detalle del Trigger</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a, iStat : ${auditoria}"
+                    th:classappend="${iStat.odd} ? 'bg-white' : 'bg-slate-50'"
+                    class="border-b hover:bg-blue-50 transition-colors">
+
+                    <td class="p-3 text-slate-400 font-mono text-xs" th:text="${a.id}"></td>
+
+                    <td class="p-3">
+                        <span th:if="${a.accion == 'INSERT'}"
+                              class="px-2 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 whitespace-nowrap">
+                            ✅ INSERT
+                        </span>
+                        <span th:if="${a.accion == 'UPDATE'}"
+                              class="px-2 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 whitespace-nowrap">
+                            🔄 UPDATE
+                        </span>
+                        <span th:if="${a.accion == 'DELETE'}"
+                              class="px-2 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 whitespace-nowrap">
+                            🗑️ DELETE
+                        </span>
+                    </td>
+
+                    <td class="p-3 font-mono text-xs text-slate-600" th:text="${a.vehiculoId}"></td>
+                    <td class="p-3 font-mono text-xs text-slate-400" th:text="${a.placaAnterior} ?: '—'"></td>
+                    <td class="p-3 font-mono text-xs font-semibold text-blue-600" th:text="${a.placaNueva} ?: '—'"></td>
+                    <td class="p-3 text-xs text-slate-500" th:text="${a.usuarioDb}"></td>
+                    <td class="p-3 text-xs text-slate-500 whitespace-nowrap"
+                        th:text="${#temporals.format(a.fechaAccion, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                    <td class="p-3 text-xs text-slate-600 max-w-xs truncate"
+                        th:text="${a.detalle}" th:title="${a.detalle}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(auditoria)}">
+                    <td colspan="8" class="p-10 text-center text-slate-400">
+                        <div class="text-5xl mb-3">⚡</div>
+                        <p class="font-semibold text-lg">Aún no hay actividad</p>
+                        <p class="text-sm mt-1">Guarda, edita o elimina un vehículo para ver los triggers en acción</p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
